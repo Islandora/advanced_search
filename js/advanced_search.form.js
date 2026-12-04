@@ -183,7 +183,10 @@
 
                 // Instead of using window.location.replace which causes full page to reload,
                 // Use pushState to update the URL without stopping any processes.
-                window.history.pushState(null, document.title, href.split('?')[0] );
+                // Clear the query string by parsing the URL, not by splitting on "?".
+                const cleared = new URL(href, window.location.origin);
+                cleared.search = '';
+                window.history.pushState(null, document.title, cleared.pathname + cleared.hash);
 
                 // Reset the flag.
                 resetTriggered = false;
