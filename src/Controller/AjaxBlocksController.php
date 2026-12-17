@@ -179,6 +179,9 @@ class AjaxBlocksController extends ControllerBase {
       }
     }
 
+    // Blocks are rendered as each command is added, so the request built for
+    // the link can go now. The attachments processor must see the real
+    // request's ajax_page_state, or it reloads every library on the page.
     $request_stack->pop();
 
     return $response;
