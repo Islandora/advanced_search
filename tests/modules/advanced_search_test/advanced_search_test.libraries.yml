@@ -1,0 +1,7 @@
+attachments_test:
+  js:
+    js/advanced_search_test.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/drupal.ajax
