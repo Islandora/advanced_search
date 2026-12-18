@@ -2,3 +2,6 @@ services:
   Drupal\advanced_search\EventSubscriber\PostConvertedQueryEventSubscriber:
     tags:
       - { name: 'event_subscriber' }
+  Drupal\advanced_search\EventSubscriber\ViewsAjaxFacetsSubscriber:
+    tags:
+      - { name: 'event_subscriber' }

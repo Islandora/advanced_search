@@ -156,7 +156,10 @@ class AjaxBlocksController extends ControllerBase {
 
     $new_request = Request::create($path);
     $new_request->setSession($request->getSession());
-    $request_stack = $this->requestStack;
+    // Facets 3 builds facet URLs and active filters from the *main* request
+    // (Facets 2 used the current one), so the request for the link has to be
+    // the only one in the stack, not one pushed on top of this AJAX request.
+    $request_stack = new RequestStack();
     $processed = $this->pathProcessor->processInbound($new_request->getPathInfo(), $new_request);
 
     $this->currentPath->setPath($processed);
