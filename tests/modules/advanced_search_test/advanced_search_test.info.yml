@@ -1,0 +1,8 @@
+name: 'Advanced Search Test'
+description: 'Support module for Advanced Search tests.'
+type: module
+package: Testing
+hidden: true
+core_version_requirement: ^10.5 || ^11.2
+dependencies:
+  - drupal:block
